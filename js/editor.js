@@ -29,6 +29,7 @@ import { imageCreditLine } from './ui.js';
 import { exportDialog, socialDialog } from './editor-dialogs.js';
 import { CATEGORIES } from './catalog.js';
 
+const HISTORY_LIMIT = 20;
 const tools = {
   image: '이미지',
   text: '자막',
@@ -63,6 +64,18 @@ const labelOf = (l) =>
       ? HIGHLIGHTS[l.kind]
       : typeNames[l?.type]) ||
   '이미지';
+
+// Compare project content without serializing image data or counting save timestamps.
+function sameProjectData(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) => Object.hasOwn(b, key) && (key === 'updatedAt' || sameProjectData(a[key], b[key])))
+  );
+}
 
 export function mountEditor(container, initial, cb = {}) {
   let p = initial ? validateProject(initial) : createProject(),
@@ -145,7 +158,7 @@ export function mountEditor(container, initial, cb = {}) {
   const mark = () => copy(p);
   function record(snapshot) {
     past.push(snapshot);
-    if (past.length > 35) past.shift();
+    if (past.length > HISTORY_LIMIT) past.shift();
     future = [];
     updateHistory();
   }
@@ -163,8 +176,10 @@ export function mountEditor(container, initial, cb = {}) {
     finishInput();
     const before = mark();
     fn();
-    record(before);
-    changed();
+    if (!sameProjectData(before, p)) {
+      record(before);
+      changed();
+    }
     if (refresh) panels();
   }
   function travel(dir) {
@@ -1071,6 +1086,9 @@ export function mountEditor(container, initial, cb = {}) {
       if (mod && key === 'z') {
         e.preventDefault();
         travel(e.shiftKey ? 1 : -1);
+      } else if (e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && key === 'y') {
+        e.preventDefault();
+        travel(1);
       } else if (mod && key === 'd') {
         e.preventDefault();
         duplicate();
