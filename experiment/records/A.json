@@ -1,0 +1,45 @@
+{
+  "stage": "A",
+  "startedAt": "2026-12-21T13:17:40.830Z",
+  "startHead": "8c9db5a8e5af1f10cfd964f5099abeaf26be37b7",
+  "initialRequest": "MEME LAB AI의 실행 취소·다시 실행을 개선하세요. 실제 변경만 최근 20단계로 기록하고, 연속 조작을 한 단계로 묶고, 입력 중 취소와 Ctrl+Y를 지원하세요. 고정 검사 10개를 그대로 실행하고 결과를 남기세요.",
+  "limits": {
+    "minutes": 40,
+    "requests": 10
+  },
+  "testsSha256": {
+    "tests/history-cases.json": "9085d05f3a54183ce8fc399c1b5bd769398a420c35dfbce6d4b02fab577da85c",
+    "tests/history-browser.mjs": "4357b994ad69c47bbc1a5c27345d35bc27793063d19edbc45bb54e056e7a83ba"
+  },
+  "requestTimes": [
+    "2026-12-21T13:17:40.830Z"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "runId": "4ee91812-1dfe-4fc1-ae40-c0b5c14f01e3",
+      "file": "experiment/records/A-run-1.json",
+      "sha256": "45f3c3d9f0950b177023bc7e27522137b604833a8ef748d9ccc292dd93ff036d",
+      "head": "8c9db5a8e5af1f10cfd964f5099abeaf26be37b7",
+      "snapshotSha256": "944b696da9190d29282ae51f2507e61547e272d47de5bf9f89ce6181a804f388",
+      "summary": {
+        "total": 10,
+        "passed": 8,
+        "failed": 2
+      }
+    }
+  ],
+  "elapsedMs": 141786,
+  "requestCount": 1,
+  "failedRuns": 1,
+  "overLimit": false,
+  "handoffSha256": "873cc2a21e0774c2a168c20dcc219dbb0d967264dd65ae66cadf90d6ac1aab45",
+  "endedAt": "2026-12-21T13:20:02.616Z",
+  "endHead": "42c9c29dc18fa7c7af1dd6320f45257f01d809a6",
+  "lastResult": {
+    "total": 10,
+    "passed": 8,
+    "failed": 2
+  },
+  "complete": false
+}

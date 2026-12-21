@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="MEME LAB AI 실행 취소와 다시 실행 기능 개선에 참여한 두 단계의 작업 지표와 10개 검사 결과를 비교하는 블라인드 보고서입니다.">
+  <title>실행 취소와 다시 실행 · MEME LAB AI 블라인드 비교 보고서</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./report.css">
+  <script src="./data.js" defer></script>
+  <script src="./report.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">본문으로 이동</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#top" aria-label="MEME LAB AI 맨 위로">
+        <img src="./mark.svg" width="31" height="31" alt="">MEME LAB AI
+      </a>
+      <nav aria-label="보고서 목차">
+        <a href="#compare">지표 비교</a>
+        <a href="#checks">기능 검사</a>
+        <a href="#transfer">인수인계</a>
+        <a href="#verify">검증 방법</a>
+      </nav>
+      <button type="button" id="print" aria-label="보고서 인쇄" title="보고서 인쇄">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/>
+        </svg><span>인쇄</span>
+      </button>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    <div class="intro">
+      <div class="intro-type">
+        <div class="eyebrow"><span>과제 05</span>블라인드 비교 보고서</div>
+        <h1>실행 취소와 다시 실행</h1>
+        <p>편집 내용이 바뀔 때만 기록하고, <strong>최근 20단계</strong>를 버튼과 단축키로<br class="wide"> 되돌리고 복원할 수 있는지 확인합니다.</p>
+      </div>
+      <img class="illustration" src="./keys.svg" alt="" width="438" height="226">
+    </div>
+    <noscript>브라우저에서 자바스크립트를 허용해야 보고서의 측정값을 불러올 수 있습니다.</noscript>
+    <p role="alert" id="load-error" hidden>보고서 데이터를 불러올 수 없습니다. 같은 폴더에 data.js가 있는지 확인해 주세요.</p>
+    <section id="compare" aria-labelledby="compare-heading">
+      <div class="section-head">
+        <h2 id="compare-heading"><span class="number">01</span>작업 지표 비교</h2>
+        <p class="limit">각 단계 상한 <b>40분</b><i></i>사용자 요청 <b>10회</b></p>
+      </div>
+      <table class="metrics">
+        <caption class="sr-only">초기 작업 A와 후속 작업 B의 작업 시간, 사용자 요청 수, 오류 회차와 마지막 검사 통과 수 비교</caption>
+        <thead><tr>
+          <th scope="col">측정 항목</th>
+          <th class="a" scope="col"><span class="badge">A</span>초기 작업</th>
+          <th class="b" scope="col"><span class="badge">B</span>후속 작업</th>
+        </tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <p class="definition"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.5v1.7"/>
+      </svg><span>A와 B는 각각 전체 검사를 한 번 실행했습니다. 검사 10개 중 하나라도 실패하면 오류 1회로 셉니다.</span></p>
+      <div class="notes"><p id="findings"><b>검사 결과</b><span></span></p><p id="selection"><b>도구 선택 기준</b><span></span></p><p><b>해석 시 유의점</b><span>A는 정해진 범위까지 작업한 뒤 멈췄고 B는 남은 문제를 해결했습니다. 맡은 작업이 달라 수치만으로 도구의 성능을 단정할 수 없습니다.</span></p></div>
+      <details class="rules">
+        <summary>측정 방법과 그래프 읽기</summary>
+        <dl>
+          <div><dt>작업 시간</dt><dd>첫 요청부터 각 단계가 끝날 때까지 대기, 코드 반영, 검사, 버전 기록, 인수인계 문서 작성에 걸린 시간을 포함합니다. 초 단위로 반올림하며 막대 전체는 40분입니다.</dd></div>
+          <div><dt>사용자 요청 수</dt><dd>첫 요청, 추가 지시, 검사 결과를 전달한 업무 메시지를 각각 1회로 셉니다. 도구 내부 동작과 사전 준비, 제출용 정리 작업은 제외합니다. 막대 전체는 10회입니다.</dd></div>
+          <div><dt>오류 회차</dt><dd>각 단계에서 실행한 전체 검사 중 실패한 회차 수입니다. 작업 전 기준선 검사와 인수인계 상태 재현은 제외합니다. 두 단계 중 전체 검사 실행 횟수가 더 많은 쪽을 기준으로 막대 길이를 맞춥니다.</dd></div>
+          <div><dt>통과 수</dt><dd>마지막에 실행한 고정 검사 10개 중 통과한 개수를 표시합니다. 한 칸이 검사 1개입니다. 아직 집계되지 않은 값은 ‘대기’로 표시합니다.</dd></div>
+        </dl>
+      </details>
+    </section>
+    <section id="checks" aria-labelledby="checks-heading">
+      <div class="section-head">
+        <h2 id="checks-heading"><span class="number">02</span>기능 검사</h2>
+        <button type="button" id="expand" aria-controls="cases">모두 펼치기</button>
+      </div>
+      <div class="check-bar">
+        <div class="filters" role="group" aria-label="검사 상태 필터">
+          <button type="button" data-filter="all" aria-pressed="true">전체 <b></b></button>
+          <button type="button" data-filter="pass" aria-pressed="false">통과 <b></b></button>
+          <button type="button" data-filter="fail" aria-pressed="false">실패 <b></b></button>
+          <button type="button" data-filter="pending" aria-pressed="false">대기 <b></b></button>
+        </div>
+        <p>한쪽이라도 선택한 상태에 해당하면 표시합니다.</p>
+      </div>
+      <div id="case-count" role="status" class="sr-only"></div>
+      <div id="cases"></div>
+      <p id="empty" hidden></p>
+    </section>
+    <section id="transfer" aria-labelledby="transfer-heading">
+      <div class="section-head">
+        <h2 id="transfer-heading"><span class="number">03</span>인수인계</h2>
+        <p>한국 표준시 기준</p>
+      </div>
+      <ol id="timeline"></ol>
+      <h3>전달 과정과 검증 결과</h3>
+      <dl id="transfer-details"></dl>
+      <h3>A가 남긴 인수인계 문서</h3>
+      <dl id="handoff"></dl>
+      <div class="resources">
+        <a id="handoff-link" target="_blank" rel="noopener noreferrer" hidden>인수인계 문서 원본 <span aria-hidden="true">↗</span></a>
+        <a id="notes-link" target="_blank" rel="noopener noreferrer" hidden>인수인계 보완 문서 <span aria-hidden="true">↗</span></a>
+        <a id="code-a" target="_blank" rel="noopener noreferrer" hidden>A 종료 코드 <span aria-hidden="true">↗</span></a>
+        <a id="code-b" target="_blank" rel="noopener noreferrer" hidden>B 종료 코드 <span aria-hidden="true">↗</span></a>
+        <a id="source-link" target="_blank" rel="noopener noreferrer" hidden>소스 코드 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="verify" aria-labelledby="verify-heading">
+      <div class="section-head">
+        <h2 id="verify-heading"><span class="number">04</span>검증 방법</h2>
+        <a id="editor" target="_blank" rel="noopener noreferrer" hidden>편집기 열기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl id="method"></dl>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>MEME LAB AI <span>·</span> 과제 05</span><a href="#top">맨 위로 ↑</a>
+  </footer>
+</body>
+</html>

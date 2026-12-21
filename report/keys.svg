@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 226" width="438" height="226">
+  <defs>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#c1c6cd"/>
+    </pattern>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 0v4" stroke="#101523" opacity=".36" stroke-width="1.35"/>
+    </pattern>
+    <path id="base" d="M3 16Q2 5 13 2L135-28Q147-31 153-21L189 48Q193 55 192 63L191 82Q191 91 179 94L53 125Q39 128 33 117L-1 53Q-4 47-3 40Z"/>
+    <path id="side" d="M178 51l13 1 1 10-1 20q0 9-12 12L53 125q-10 2-14-2l3-33Z"/>
+    <path id="cap" d="M5 18Q0 7 12 4L133-26Q145-29 151-19L184 43Q189 54 177 57L55 87Q43 90 38 80Z"/>
+    <path id="edge" d="M7 18Q2 8 14 5L133-24Q145-27 150-17"/>
+    <path id="arrow" d="M30 8 8 29l22 21M10 29h35q29 0 29 27v3"/>
+    <g id="register" stroke="#6f747e" fill="none" stroke-width="1.5">
+      <path d="M-6 0H6M0-6V6"/>
+    </g>
+  </defs>
+  <path d="M9 10h420v206H9Z" fill="url(#paper)"/>
+  <use href="#register" x="15" y="15"/><use href="#register" x="423" y="211"/>
+  <g stroke="#161b28" stroke-width="2.5" stroke-linejoin="round" fill="none">
+    <g transform="translate(22 85)">
+      <use href="#base" fill="#171b26" transform="translate(4 6)"/>
+      <use href="#base" fill="#1432ae"/>
+      <use href="#side" fill="#2042d9" stroke="none"/>
+      <use href="#side" fill="url(#screen)" stroke="none"/>
+      <use href="#base"/>
+      <path d="m43 86-3 37"/>
+      <use href="#cap" fill="#3159ff"/>
+      <use href="#edge" stroke-width="1.8" stroke="#94afff"/>
+      <use href="#arrow" transform="matrix(1.05 -.26 .47 .91 34 4)" stroke="#fff" stroke-linecap="round" stroke-width="11"/>
+    </g>
+    <g transform="translate(222 40)">
+      <use href="#base" fill="#171b26" transform="translate(4 6)"/>
+      <use href="#base" fill="#d64a11"/>
+      <use href="#side" fill="#ed561d" stroke="none"/>
+      <use href="#side" fill="url(#screen)" stroke="none"/>
+      <use href="#base"/>
+      <path d="m43 86-3 37"/>
+      <use href="#cap" fill="#ff783b"/>
+      <use href="#edge" stroke-width="1.8" stroke="#ffbf94"/>
+      <use href="#arrow" transform="matrix(-1.05 .26 .47 .91 120 -17)" stroke="#fff" stroke-linecap="round" stroke-width="11"/>
+    </g>
+    <path d="m183 38-9-20m23 18 4-19m-30 30-20-11m88 140 7 21m6-30 19 12m-47 0-5 18" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>
