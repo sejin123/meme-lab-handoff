@@ -163,8 +163,9 @@ export function mountEditor(container, initial, cb = {}) {
     updateHistory();
   }
   function updateHistory() {
-    undo.disabled = !past.length;
-    redo.disabled = !future.length;
+    const typed = !!pendingEdit && !sameProjectData(pendingEdit, p);
+    undo.disabled = !past.length && !typed;
+    redo.disabled = typed || !future.length;
   }
   function changed() {
     p.updatedAt = new Date().toISOString();
@@ -196,15 +197,17 @@ export function mountEditor(container, initial, cb = {}) {
     updateHistory();
   }
   function finishInput() {
-    if (pendingEdit) {
-      record(pendingEdit);
-      pendingEdit = null;
-    }
+    if (!pendingEdit) return;
+    const before = pendingEdit;
+    pendingEdit = null;
+    if (sameProjectData(before, p)) updateHistory();
+    else record(before);
   }
   function editInput(fn) {
     if (!pendingEdit) pendingEdit = mark();
     fn();
     changed();
+    updateHistory();
   }
   function liveText(value, apply, { area = false, max = 1000, label = '' } = {}) {
     const el = node(area ? 'textarea' : 'input');
@@ -1059,7 +1062,7 @@ export function mountEditor(container, initial, cb = {}) {
     if (!drag || drag.id !== e.pointerId) return;
     const was = drag;
     drag = null;
-    if (was.moved) {
+    if (was.moved && !sameProjectData(was.before, p)) {
       record(was.before);
       changed();
       panels();
