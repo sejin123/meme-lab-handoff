@@ -1,45 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 226" width="438" height="226">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 432" width="660" height="432">
+  <title>실행 취소 Ctrl + Z와 다시 실행 Ctrl + Y</title>
   <defs>
-    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1" fill="#c1c6cd"/>
-    </pattern>
-    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
-      <path d="M1 0v4" stroke="#101523" opacity=".36" stroke-width="1.35"/>
-    </pattern>
-    <path id="base" d="M3 16Q2 5 13 2L135-28Q147-31 153-21L189 48Q193 55 192 63L191 82Q191 91 179 94L53 125Q39 128 33 117L-1 53Q-4 47-3 40Z"/>
-    <path id="side" d="M178 51l13 1 1 10-1 20q0 9-12 12L53 125q-10 2-14-2l3-33Z"/>
-    <path id="cap" d="M5 18Q0 7 12 4L133-26Q145-29 151-19L184 43Q189 54 177 57L55 87Q43 90 38 80Z"/>
-    <path id="edge" d="M7 18Q2 8 14 5L133-24Q145-27 150-17"/>
-    <path id="arrow" d="M30 8 8 29l22 21M10 29h35q29 0 29 27v3"/>
-    <g id="register" stroke="#6f747e" fill="none" stroke-width="1.5">
-      <path d="M-6 0H6M0-6V6"/>
+    <filter id="glow" x="-140%" y="-140%" width="380%" height="380%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter color-interpolation-filters="sRGB" id="blur" x="-50%" y="-400%" width="200%" height="900%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="fine" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.7"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="wire">
+      <stop stop-color="#2f6bff"/><stop offset=".37" stop-color="#699aff"/>
+      <stop offset=".67" stop-color="#efb393"/><stop offset="1" stop-color="#f36624"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".14" x2=".95" y2=".85">
+      <stop stop-color="#6c9cff"/><stop offset=".32" stop-color="#477dff"/>
+      <stop offset=".8" stop-color="#2454ff"/><stop offset="1" stop-color="#1a36f0"/>
+    </linearGradient>
+    <linearGradient id="orange" x1=".15" x2=".86" y2=".93">
+      <stop stop-color="#ffba71"/><stop offset=".42" stop-color="#ff9039"/>
+      <stop offset=".82" stop-color="#ff651b"/><stop offset="1" stop-color="#fb5416"/>
+    </linearGradient>
+    <linearGradient id="blueSide" x2="1" y2="0">
+      <stop stop-color="#4274ed"/><stop offset=".028" stop-color="#2254d8"/>
+      <stop offset=".085" stop-color="#183aa6"/><stop offset=".128" stop-color="#0e258e"/>
+      <stop offset=".175" stop-color="#1034c5"/><stop offset=".25" stop-color="#1c4ced"/>
+      <stop offset=".78" stop-color="#0c2aba"/><stop offset=".9" stop-color="#0a219f"/>
+      <stop offset=".98" stop-color="#0c36d8"/><stop offset="1" stop-color="#365eff"/>
+    </linearGradient>
+    <linearGradient id="orangeSide" x2="1" y2="0">
+      <stop stop-color="#ff9750"/><stop offset=".04" stop-color="#fb6425"/>
+      <stop offset=".095" stop-color="#d63e0c"/><stop offset=".135" stop-color="#b73208"/>
+      <stop offset=".195" stop-color="#ed460b"/><stop offset=".3" stop-color="#ff5f10"/>
+      <stop offset=".75" stop-color="#ed4a05"/><stop offset=".91" stop-color="#ca3605"/>
+      <stop offset="1" stop-color="#ff6f1c"/>
+    </linearGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".6"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".88" stop-color="#1d0b36" stop-opacity=".18"/>
+      <stop offset=".945" stop-color="#001131" stop-opacity=".25"/>
+      <stop offset=".975" stop-color="#000" stop-opacity=".33"/><stop offset="1" stop-color="#051228" stop-opacity=".59"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1=".05" x2=".6" y2="1">
+      <stop stop-color="#fff" stop-opacity=".94"/><stop offset=".24" stop-color="#fff" stop-opacity=".47"/>
+      <stop offset=".68" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".55" cy=".52" r=".68">
+      <stop stop-color="#fff" stop-opacity=".02"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/>
+    </radialGradient>
+    <linearGradient id="engraving" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#fcfdff"/><stop offset="1" stop-color="#e5ecff"/>
+    </linearGradient>
+    <path id="skirt" d="M2 20 Q6 1 34 0 H192 Q222 0 224 27 L224 128 220 189 Q219 223 188 225 L1 225 Q-36 225-35 194 L-30 95 Q-30 84-25 75Z"/>
+    <path id="cap" d="M2 31Q3 0 39 0H189Q223 0 224 30L224 129Q224 161 187 161H34Q-1 161 0 129Z"/>
+    <path id="edge" d="M-32 130-35 192Q-37 224 1 225L188 225Q219 225 220 190L221 174" fill="none"/>
+    <path id="arrow" d="M79 38 45 68 79 98 M50 68H114Q165 68 171 119" fill="none" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+    <clipPath id="mask"><use href="#skirt"/></clipPath>
+    <g id="lighting">
+      <use href="#skirt" fill="url(#lip)"/>
+      <use href="#edge" stroke="#050920" opacity=".65" stroke-width="4"/>
+      <use href="#edge" stroke="#ffffff" opacity=".18" stroke-width="2" y="-4"/>
+      <path d="M2 23Q1 33 1 73L0 123Q0 140 8 150L-22 214Q-34 209-34 189L-29 96Q-29 84-24 74Z" fill="#0a0a5e" opacity=".1" filter="url(#fine)"/>
+      <path d="M4 144Q12 159 35 161L17 225H-2Q-14 225-21 220Z" fill="#080025" opacity=".2" filter="url(#glow)"/>
+      <use href="#cap" y="4" fill="#03095a" opacity=".16" filter="url(#fine)"/>
     </g>
+    <g id="detail">
+      <use href="#cap" fill="url(#sheen)" stroke="url(#ridge)" stroke-width="2.5"/>
+      <path d="M4 66 5 32Q6 3 39 3H182" stroke="#fff" stroke-width="3.4" opacity=".5" filter="url(#fine)" fill="none"/>
+      <path d="M13 153Q22 160 42 160H188Q218 160 222 137" stroke="#fff" stroke-opacity=".24" stroke-width="2" filter="url(#fine)" fill="none"/>
+      <rect x="-36" y="-2" width="264" height="228" filter="url(#grain)" clip-path="url(#mask)" opacity=".068" style="mix-blend-mode:soft-light"/>
+      <use href="#arrow" y="6" stroke="#00082d" opacity=".38" filter="url(#fine)"/>
+      <use href="#arrow" y="3" stroke="#d1dbff"/>
+      <use href="#arrow" stroke="url(#engraving)"/>
+    </g>
+    <path id="orbit" d="M68 227C-36 174 93 48 315 46S692 153 604 246C491 368 228 383 116 296"/>
+    <g id="light">
+      <circle r="10" fill="currentColor" filter="url(#glow)"/>
+      <circle r="5" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+    </g>
+    <path id="cross" d="M-6 0h12M0-6V6" stroke="currentColor" stroke-width="1.5"/>
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        #undo {animation:lift 7s ease-in-out 1}
+        #redo {animation:lift 8s -3s ease-in-out 1}
+        @keyframes lift { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-9px)} }
+      }
+    </style>
   </defs>
-  <path d="M9 10h420v206H9Z" fill="url(#paper)"/>
-  <use href="#register" x="15" y="15"/><use href="#register" x="423" y="211"/>
-  <g stroke="#161b28" stroke-width="2.5" stroke-linejoin="round" fill="none">
-    <g transform="translate(22 85)">
-      <use href="#base" fill="#171b26" transform="translate(4 6)"/>
-      <use href="#base" fill="#1432ae"/>
-      <use href="#side" fill="#2042d9" stroke="none"/>
-      <use href="#side" fill="url(#screen)" stroke="none"/>
-      <use href="#base"/>
-      <path d="m43 86-3 37"/>
-      <use href="#cap" fill="#3159ff"/>
-      <use href="#edge" stroke-width="1.8" stroke="#94afff"/>
-      <use href="#arrow" transform="matrix(1.05 -.26 .47 .91 34 4)" stroke="#fff" stroke-linecap="round" stroke-width="11"/>
+  <use href="#orbit" fill="none" stroke="url(#wire)" opacity=".72" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M38 187Q30 162 52 137" stroke="#478bff" stroke-width="2"/>
+    <path d="M52 149V137L40 138" stroke="#79acff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M433 56Q491 67 535 90M523 92 535 90 531 78" stroke="#ffab76" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <use href="#light" x="37" y="186" color="#3279ff"/>
+  <use href="#light" x="366" y="47" color="#638cff"/>
+  <use href="#light" x="623" y="217" color="#ff802a"/>
+  <use href="#cross" x="83" y="68" color="#6c9eff"/>
+  <use href="#cross" x="399" y="115" color="#699fff"/>
+  <use href="#cross" x="559" y="372" color="#ff9e68"/>
+  <use href="#cross" x="288" y="368" color="#5188ff"/>
+  <ellipse cx="190" cy="332" rx="133" ry="24" transform="rotate(-8 190 332)" fill="#020819" filter="url(#blur)"/>
+  <ellipse cx="201" cy="336" rx="98" ry="11" transform="rotate(-8 201 336)" fill="#194fff" opacity=".62" filter="url(#blur)"/>
+  <ellipse cx="464" cy="392" rx="108" ry="18" transform="rotate(5 464 392)" fill="#000411" filter="url(#blur)"/>
+  <ellipse cx="449" cy="387" rx="92" ry="10" transform="rotate(6 449 387)" fill="#ff6723" opacity=".46" filter="url(#blur)"/>
+  <g id="undo">
+    <g transform="translate(180 175) rotate(-16) translate(-102 -110)">
+      <use href="#skirt" fill="url(#blueSide)"/>
+      <use href="#lighting"/>
+      <use href="#cap" fill="url(#blue)"/>
+      <use href="#detail"/>
+      <text x="101" y="199" fill="#eef6ff" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" transform="translate(42 0) skewX(-12)">Ctrl + Z</text>
     </g>
-    <g transform="translate(222 40)">
-      <use href="#base" fill="#171b26" transform="translate(4 6)"/>
-      <use href="#base" fill="#d64a11"/>
-      <use href="#side" fill="#ed561d" stroke="none"/>
-      <use href="#side" fill="url(#screen)" stroke="none"/>
-      <use href="#base"/>
-      <path d="m43 86-3 37"/>
-      <use href="#cap" fill="#ff783b"/>
-      <use href="#edge" stroke-width="1.8" stroke="#ffbf94"/>
-      <use href="#arrow" transform="matrix(-1.05 .26 .47 .91 120 -17)" stroke="#fff" stroke-linecap="round" stroke-width="11"/>
+  </g>
+  <g id="redo">
+    <g transform="translate(473 230) rotate(17) scale(-.95 .95) translate(-102 -110)">
+      <use href="#skirt" fill="url(#orangeSide)"/>
+      <use href="#lighting"/>
+      <use href="#cap" fill="url(#orange)"/>
+      <use href="#detail"/>
+      <text x="101" y="199" fill="#fff9ef" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" transform="translate(244 0) scale(-1 1) skewX(12)">Ctrl + Y</text>
     </g>
-    <path d="m183 38-9-20m23 18 4-19m-30 30-20-11m88 140 7 21m6-30 19 12m-47 0-5 18" stroke-width="3.5" stroke-linecap="round"/>
   </g>
 </svg>
